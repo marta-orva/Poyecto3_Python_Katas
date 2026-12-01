@@ -2,7 +2,7 @@ Proyecto Lógica: Katas de Python
 Proyecto práctico de programación en Python basado en la resolución de Katas. El objetivo es aplicar los conocimientos trabajados en el módulo de Python mediante diferentes ejercicios de lógica y programación.
 
 Estructura del repositorio
-├── Proyecto3-Katas-Python.py    # Resolución de las Katas de Python
+├── Proyecto3-Katas-Python    # Resolución de las Katas de Python
 └── README.md                    # Documentación del proyecto
 Contenido del proyecto
 El proyecto incluye la resolución de las Katas propuestas en el módulo, aplicando diferentes conceptos y herramientas de Python:
