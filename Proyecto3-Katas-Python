@@ -1,0 +1,981 @@
+# KATA 1
+# Crear una función que reciba un texto y cuente cuántas veces aparece cada letra.
+# Los espacios no se cuentan.
+
+def contar_letras(texto):
+    resultado = {}
+
+    # Recorremos el texto letra por letra
+    for letra in texto:
+
+        # Ignoramos los espacios
+        if letra != " ":
+
+            # Si la letra ya existe, aumentamos su contador
+            if letra in resultado:
+                resultado[letra] = resultado[letra] + 1
+
+            # Si aparece por primera vez, empezamos su contador en 1
+            else:
+                resultado[letra] = 1
+
+    return resultado
+
+
+# Prueba
+print(contar_letras("casa"))
+
+
+
+# KATA 2
+# Dada una lista de números, obtener una nueva lista con el doble de cada valor.
+# Usar la función map().
+
+def duplicar(numero):
+    return numero * 2
+
+
+numeros = [1, 2, 3, 4, 5]
+
+# map aplica la función duplicar a cada elemento de la lista
+resultado = map(duplicar, numeros)
+
+# Convertimos el resultado de map en una lista
+resultado = list(resultado)
+
+print(resultado)
+
+
+# KATA 3
+# Crear una función que reciba una lista de palabras y una palabra objetivo.
+# Devolver una nueva lista con las palabras que contengan la palabra objetivo.
+
+def buscar_palabras(lista_palabras, palabra_objetivo):
+    resultado = []
+
+    # Recorremos cada palabra de la lista
+    for palabra in lista_palabras:
+
+        # Si la palabra objetivo está dentro de la palabra, la añadimos al resultado
+        if palabra_objetivo in palabra:
+            resultado.append(palabra)
+
+    return resultado
+
+
+# Prueba
+palabras = ["casa", "casado", "perro", "casamiento", "gato"]
+
+print(buscar_palabras(palabras, "casa"))
+# KATA 4
+# Crear una función que calcule la diferencia entre los valores de dos listas.
+# Usar la función map().
+
+def restar(numero1, numero2):
+    return numero1 - numero2
+
+
+lista1 = [10, 20, 30, 40]
+lista2 = [1, 2, 3, 4]
+
+# Aplicamos la función restar a los elementos correspondientes de las dos listas
+resultado = list(map(restar, lista1, lista2))
+
+print(resultado)
+
+# KATA 5
+# Crear una función que reciba una lista de números y una nota de aprobado opcional.
+# La nota de aprobado será 5 por defecto.
+# Calcular la media y devolver una tupla con la media y el estado:
+# "aprobado" si la media es mayor o igual a la nota de aprobado
+# y "suspenso" en caso contrario.
+
+def calcular_nota(numeros, nota_aprobado=5):
+    media = sum(numeros) / len(numeros)
+
+    # Comprobamos si la media alcanza la nota necesaria para aprobar
+    if media >= nota_aprobado:
+        estado = "aprobado"
+    else:
+        estado = "suspenso"
+
+    return media, estado
+
+
+# Prueba
+notas = [6, 7, 5, 8]
+
+print(calcular_nota(notas))
+
+# KATA 6
+# Crear una función que calcule el factorial de un número de manera recursiva.
+
+def factorial(numero):
+
+    # Si el número es 0 o 1, el factorial es 1
+    if numero == 0 or numero == 1:
+        return 1
+
+    # La función se llama a sí misma reduciendo el número en 1
+    else:
+        return numero * factorial(numero - 1)
+
+
+# Prueba
+print(factorial(5))
+
+# KATA 7
+# Crear una función que convierta una lista de tuplas en una lista de strings.
+# Usar la función map().
+
+def convertir_a_string(tupla):
+    return str(tupla)
+
+
+def convertir_lista(lista_tuplas):
+    # Aplicamos la función a cada tupla y convertimos el resultado en una lista
+    return list(map(convertir_a_string, lista_tuplas))
+
+
+# Prueba
+tuplas = [(1, 2), (3, 4), (5, 6)]
+
+print(convertir_lista(tuplas))
+
+# KATA 8
+# Pedir al usuario dos números e intentar dividirlos.
+# Controlar si introduce un valor no numérico o si intenta dividir entre cero.
+# Mostrar si la división se ha realizado correctamente o no.
+
+try:
+    numero1 = float(input("Introduce el primer número: "))
+    numero2 = float(input("Introduce el segundo número: "))
+
+    resultado = numero1 / numero2
+
+    print("La división se ha realizado correctamente.")
+    print("Resultado:", resultado)
+
+# Se ejecuta si el usuario introduce algo que no es un número
+except ValueError:
+    print("Error: debes introducir valores numéricos.")
+
+# Se ejecuta si el usuario intenta dividir entre cero
+except ZeroDivisionError:
+    print("Error: no se puede dividir entre cero.")
+
+# KATA 9
+# Crear una función que reciba una lista de mascotas.
+# Devolver una nueva lista excluyendo las mascotas prohibidas.
+# Usar la función filter().
+
+def mascota_permitida(mascota):
+    mascotas_prohibidas = ["Mapache", "Tigre", "Serpiente Pitón", "Cocodrilo", "Oso"]
+
+    return mascota not in mascotas_prohibidas
+
+
+def filtrar_mascotas(lista_mascotas):
+    # filter conserva únicamente las mascotas que cumplen la condición
+    return list(filter(mascota_permitida, lista_mascotas))
+
+
+# Prueba
+mascotas = ["Perro", "Mapache", "Gato", "Tigre", "Conejo", "Oso"]
+
+print(filtrar_mascotas(mascotas))
+
+# KATA 10
+# Crear una función que reciba una lista de números y calcule su promedio.
+# Si la lista está vacía, lanzar una excepción personalizada y manejar el error.
+
+# Creamos una excepción personalizada para las listas vacías
+class ListaVaciaError(Exception):
+    pass
+
+
+def calcular_promedio(numeros):
+
+    # Si la lista está vacía, lanzamos la excepción personalizada
+    if len(numeros) == 0:
+        raise ListaVaciaError("La lista está vacía.")
+
+    promedio = sum(numeros) / len(numeros)
+
+    return promedio
+
+
+# Prueba
+try:
+    numeros = [6, 8, 7, 9]
+    print(calcular_promedio(numeros))
+
+except ListaVaciaError as error:
+    print("Error:", error)
+
+    # KATA 11
+# Pedir al usuario que introduzca su edad.
+# Manejar el error si introduce un valor no numérico.
+# Comprobar que la edad esté entre 0 y 120.
+
+try:
+    edad = int(input("Introduce tu edad: "))
+
+    # Comprobamos que la edad esté dentro del rango permitido
+    if edad < 0 or edad > 120:
+        raise ValueError("La edad debe estar entre 0 y 120.")
+
+    print("La edad introducida es:", edad)
+
+except ValueError as error:
+    print("Error:", error)
+
+# KATA 12
+# Crear una función que reciba una frase y devuelva una lista
+# con la longitud de cada palabra.
+# Usar la función map().
+
+def separar_palabras(frase):
+    palabras = []
+    palabra = ""
+
+    # Recorremos la frase carácter por carácter
+    for caracter in frase:
+        if caracter != " ":
+            palabra = palabra + caracter
+        else:
+            if palabra != "":
+                palabras.append(palabra)
+                palabra = ""
+
+    # Añadimos la última palabra de la frase
+    if palabra != "":
+        palabras.append(palabra)
+
+    return palabras
+
+
+def longitud_palabra(palabra):
+    return len(palabra)
+
+
+def longitud_palabras(frase):
+    palabras = separar_palabras(frase)
+
+    # map calcula la longitud de cada palabra
+    return list(map(longitud_palabra, palabras))
+
+
+# Prueba
+frase = "Estoy aprendiendo Python"
+
+print(longitud_palabras(frase))
+
+
+# KATA 13
+# Crear una función que reciba un conjunto de caracteres.
+# Devolver una lista de tuplas con cada letra en mayúsculas y minúsculas.
+# Las letras no pueden estar repetidas.
+# Usar la función map().
+
+def mayuscula_minuscula(letra):
+    return (letra.upper(), letra.lower())
+
+def convertir_caracteres(caracteres):
+
+    # set() elimina los caracteres repetidos
+    caracteres_sin_repetir = set(caracteres)
+
+    # map aplica la función a cada carácter
+    return list(map(mayuscula_minuscula, caracteres_sin_repetir))
+
+
+# Prueba
+caracteres = ["a", "b", "a", "c"]
+
+print(convertir_caracteres(caracteres))
+
+
+# KATA 14
+# Crear una función que retorne las palabras de una lista
+# que comiencen por una letra específica.
+# Usar la función filter().
+
+def empieza_por_letra(palabra, letra):
+    return palabra[0] == letra
+
+
+def filtrar_palabras(lista_palabras, letra):
+
+    # filter conserva las palabras que empiezan por la letra indicada
+    return list(filter(lambda palabra: empieza_por_letra(palabra, letra), lista_palabras))
+
+
+# Prueba
+palabras = ["casa", "perro", "coche", "gato", "camino"]
+
+print(filtrar_palabras(palabras, "c"))
+
+
+# KATA 15
+# Crear una función lambda que sume 3 a cada número de una lista dada.
+
+sumar_tres = lambda numero: numero + 3
+
+numeros = [1, 2, 3, 4, 5]
+
+# map aplica la función lambda a cada número de la lista
+resultado = list(map(sumar_tres, numeros))
+
+print(resultado)
+
+
+
+# KATA 16
+# Crear una función que reciba una cadena de texto y un número entero n.
+# Devolver las palabras que sean más largas que n.
+# Usar la función filter().
+
+def palabra_mas_larga(palabra, n):
+    return len(palabra) > n
+
+
+def filtrar_palabras_largas(texto, n):
+
+    # Usamos la función creada anteriormente para separar las palabras
+    palabras = separar_palabras(texto)
+
+    # filter conserva las palabras cuya longitud es mayor que n
+    return list(filter(lambda palabra: palabra_mas_larga(palabra, n), palabras))
+
+
+# Prueba
+texto = "Estoy aprendiendo Python paso a paso"
+
+print(filtrar_palabras_largas(texto, 5))
+
+# KATA 17
+# Crear una función que reciba una lista de dígitos
+# y devuelva el número correspondiente.
+# Usar la función reduce().
+
+from functools import reduce
+
+
+def unir_digitos(numero1, numero2):
+    return numero1 * 10 + numero2
+
+
+def convertir_a_numero(digitos):
+
+    # reduce combina los dígitos hasta formar un único número
+    return reduce(unir_digitos, digitos)
+
+
+# Prueba
+digitos = [5, 7, 2]
+
+print(convertir_a_numero(digitos))
+
+# KATA 18
+# Crear una lista de diccionarios con información de estudiantes:
+# nombre, edad y calificación.
+# Filtrar los estudiantes con una calificación mayor o igual a 90.
+# Usar la función filter().
+
+def nota_alta(estudiante):
+    return estudiante["calificacion"] >= 90
+
+
+estudiantes = [
+    {"nombre": "Ana", "edad": 20, "calificacion": 95},
+    {"nombre": "Pedro", "edad": 22, "calificacion": 85},
+    {"nombre": "Marta", "edad": 21, "calificacion": 90},
+    {"nombre": "Luis", "edad": 23, "calificacion": 75}
+]
+
+# filter conserva los estudiantes con una calificación de 90 o más
+resultado = list(filter(nota_alta, estudiantes))
+
+print(resultado)
+
+# KATA 19
+# Crear una función lambda que filtre los números impares
+# de una lista dada.
+
+# Un número es impar cuando el resto de dividirlo entre 2 es distinto de 0
+es_impar = lambda numero: numero % 2 != 0
+
+numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+# filter conserva únicamente los números impares
+resultado = list(filter(es_impar, numeros))
+
+print(resultado)
+
+# KATA 20
+# Crear una nueva lista que contenga solamente los valores de tipo int.
+# Usar la función filter().
+
+def es_entero(elemento):
+    return type(elemento) == int
+
+
+valores = [10, "hola", 25, "Python", 30, "50"]
+
+# filter conserva únicamente los elementos que son de tipo int
+resultado = list(filter(es_entero, valores))
+
+print(resultado)
+
+# KATA 21
+# Crear una función lambda que calcule el cubo de un número.
+
+cubo = lambda numero: numero ** 3
+
+
+# Prueba
+print(cubo(5))
+
+# KATA 22
+# Obtener el producto total de los valores de una lista numérica.
+# Usar la función reduce().
+
+from functools import reduce
+
+
+def multiplicar(numero1, numero2):
+    return numero1 * numero2
+
+
+def producto_total(numeros):
+
+    # reduce va multiplicando los valores hasta obtener un único resultado
+    return reduce(multiplicar, numeros)
+
+
+# Prueba
+numeros = [2, 3, 4, 5]
+
+print(producto_total(numeros))
+
+
+# KATA 23
+# Concatenar los elementos de una lista de palabras.
+# Usar la función reduce().
+
+from functools import reduce
+
+
+def concatenar(palabra1, palabra2):
+    return palabra1 + palabra2
+
+
+def concatenar_palabras(palabras):
+
+    # reduce va uniendo las palabras hasta obtener un único string
+    return reduce(concatenar, palabras)
+
+
+# Prueba
+palabras = ["Hola", " ", "Marta"]
+
+print(concatenar_palabras(palabras))
+
+# KATA 24
+# Calcular la diferencia total de los valores de una lista.
+# Usar reduce().
+
+from functools import reduce
+
+# Restamos dos números
+def restar(numero1, numero2):
+    return numero1 - numero2
+
+
+def diferencia_total(numeros):
+    # reduce va haciendo las restas hasta obtener un solo resultado
+    return reduce(restar, numeros)
+
+
+# Probamos la función
+numeros = [100, 20, 10, 5]
+
+print(diferencia_total(numeros))
+
+# KATA 25
+# Crear una función que cuente el número de caracteres
+# de una cadena de texto.
+
+def contar_caracteres(texto):
+    # len() cuenta los caracteres que tiene el texto
+    return len(texto)
+
+
+# Prueba
+texto = "Python"
+
+print(contar_caracteres(texto))
+
+# KATA 26
+# Crear una función lambda que calcule el resto
+# de la división entre dos números.
+
+resto = lambda numero1, numero2: numero1 % numero2
+
+
+# Probamos la función
+print(resto(10, 3))
+
+# KATA 27
+# Crear una función que calcule el promedio
+# de una lista de números.
+
+def calcular_promedio(numeros):
+    # Sumamos los números y dividimos entre la cantidad de valores
+    promedio = sum(numeros) / len(numeros)
+
+    return promedio
+
+
+# Probamos la función
+numeros = [5, 7, 8, 10]
+
+print(calcular_promedio(numeros))
+
+# KATA 28
+# Crear una función que busque y devuelva
+# el primer elemento duplicado de una lista.
+
+def primer_duplicado(lista):
+    vistos = []
+
+    # Recorremos los elementos de la lista
+    for elemento in lista:
+
+        # Si ya lo hemos visto, devolvemos el elemento duplicado
+        if elemento in vistos:
+            return elemento
+
+        # Guardamos el elemento para poder comprobar los siguientes
+        vistos.append(elemento)
+
+    return None
+
+
+# Probamos la función
+numeros = [1, 2, 3, 4, 2, 5, 3]
+
+print(primer_duplicado(numeros))
+
+# KATA 29
+# Crear una función que convierta una variable en texto
+# y oculte todos los caracteres excepto los últimos cuatro.
+
+def ocultar_caracteres(variable):
+
+    # Convertimos la variable a string
+    texto = str(variable)
+
+    # Sustituimos los caracteres anteriores a los últimos cuatro por #
+    ocultos = "#" * (len(texto) - 4)
+
+    # Añadimos los últimos cuatro caracteres
+    return ocultos + texto[-4:]
+
+
+# Probamos la función
+numero = 123456789
+
+print(ocultar_caracteres(numero))
+
+# KATA 30
+# Crear una función que determine si dos palabras son anagramas.
+# Son anagramas si tienen las mismas letras,
+# aunque estén colocadas en diferente orden.
+
+def son_anagramas(palabra1, palabra2):
+
+    # Si tienen distinta longitud, no pueden ser anagramas
+    if len(palabra1) != len(palabra2):
+        return False
+
+    letras1 = {}
+    letras2 = {}
+
+    # Contamos las letras de la primera palabra
+    for letra in palabra1:
+        if letra in letras1:
+            letras1[letra] = letras1[letra] + 1
+        else:
+            letras1[letra] = 1
+
+    # Contamos las letras de la segunda palabra
+    for letra in palabra2:
+        if letra in letras2:
+            letras2[letra] = letras2[letra] + 1
+        else:
+            letras2[letra] = 1
+
+    # Comparamos los dos diccionarios
+    return letras1 == letras2
+
+
+# Probamos la función
+print(son_anagramas("amor", "roma"))
+
+# KATA 31
+# Pedir al usuario una lista de nombres.
+# Después pedir un nombre para buscar en la lista.
+# Si el nombre no está, lanzar una excepción.
+
+def buscar_nombre(nombres, nombre_buscar):
+
+    # Comprobamos si el nombre está en la lista
+    if nombre_buscar in nombres:
+        print("El nombre ha sido encontrado.")
+    else:
+        raise ValueError("El nombre no está en la lista.")
+
+
+# Creamos una lista vacía para guardar los nombres
+nombres = []
+
+# Pedimos tres nombres al usuario
+for i in range(3):
+    nombre = input("Introduce un nombre: ")
+    nombres.append(nombre)
+
+
+nombre_buscar = input("Introduce el nombre que quieres buscar: ")
+
+
+# Controlamos el error si el nombre no está en la lista
+try:
+    buscar_nombre(nombres, nombre_buscar)
+
+except ValueError as error:
+    print("Error:", error)
+
+    # KATA 32
+# Crear una función que reciba un nombre completo y una lista de empleados.
+# Si encuentra a la persona, devuelve su puesto.
+# Si no la encuentra, devuelve un mensaje indicando que no trabaja aquí.
+
+def buscar_empleado(nombre_completo, empleados):
+
+    # Recorremos la lista de empleados
+    for empleado in empleados:
+
+        # Comprobamos si el nombre coincide
+        if empleado["nombre"] == nombre_completo:
+            return empleado["puesto"]
+
+    # Si termina el bucle sin encontrarlo, devolvemos este mensaje
+    return "Esta persona no trabaja aquí."
+
+
+# Creamos la lista de empleados
+empleados = [
+    {"nombre": "Ana García", "puesto": "Analista"},
+    {"nombre": "Pedro López", "puesto": "Contable"},
+    {"nombre": "Marta Pérez", "puesto": "Programadora"}
+]
+
+
+# Probamos la función
+print(buscar_empleado("Ana García", empleados))
+
+# KATA 33
+# Crear una función lambda que sume los elementos
+# correspondientes de dos listas.
+
+sumar = lambda numero1, numero2: numero1 + numero2
+
+lista1 = [1, 2, 3, 4]
+lista2 = [10, 20, 30, 40]
+
+# map aplica la suma a los elementos de las dos listas
+resultado = list(map(sumar, lista1, lista2))
+
+# Probamos el resultado
+print(resultado)
+
+# KATA 34
+# Crear una clase Arbol con un tronco y una lista de ramas.
+# Crear métodos para hacer crecer el tronco, añadir ramas,
+# hacer crecer las ramas, quitar una rama y mostrar la información del árbol.
+
+class Arbol:
+
+    # El árbol empieza con un tronco de longitud 1 y sin ramas
+    def __init__(self):
+        self.tronco = 1
+        self.ramas = []
+
+    # Aumentamos el tronco en una unidad
+    def crecer_tronco(self):
+        self.tronco = self.tronco + 1
+
+    # Añadimos una nueva rama de longitud 1
+    def nueva_rama(self):
+        self.ramas.append(1)
+
+    # Aumentamos todas las ramas en una unidad
+    def crecer_ramas(self):
+        for posicion in range(len(self.ramas)):
+            self.ramas[posicion] = self.ramas[posicion] + 1
+
+    # Eliminamos la rama que está en la posición indicada
+    def quitar_rama(self, posicion):
+        self.ramas.pop(posicion)
+
+    # Devolvemos la información del árbol
+    def info_arbol(self):
+        return self.tronco, len(self.ramas), self.ramas
+
+
+# Creamos un árbol
+arbol = Arbol()
+
+# Hacemos crecer el tronco una unidad
+arbol.crecer_tronco()
+
+# Añadimos una rama
+arbol.nueva_rama()
+
+# Hacemos crecer todas las ramas una unidad
+arbol.crecer_ramas()
+
+# Añadimos dos ramas nuevas
+arbol.nueva_rama()
+arbol.nueva_rama()
+
+# Quitamos la rama situada en la posición 2
+arbol.quitar_rama(2)
+
+# Mostramos la información del árbol
+print(arbol.info_arbol())
+
+
+# KATA 35
+# no sale en el enunciado
+
+
+# KATA 36
+# Crear una clase UsuarioBanco con nombre, saldo y cuenta corriente.
+# Permitir retirar dinero, transferir dinero y agregar dinero.
+
+class UsuarioBanco:
+
+    # Guardamos los datos del usuario
+    def __init__(self, nombre, saldo, cuenta_corriente):
+        self.nombre = nombre
+        self.saldo = saldo
+        self.cuenta_corriente = cuenta_corriente
+
+    # Retiramos dinero si hay saldo suficiente
+    def retirar_dinero(self, cantidad):
+        if cantidad <= self.saldo:
+            self.saldo = self.saldo - cantidad
+        else:
+            raise ValueError("No hay suficiente saldo.")
+
+    # Transferimos dinero desde otro usuario al usuario actual
+    def transferir_dinero(self, otro_usuario, cantidad):
+
+        # Comprobamos que los dos usuarios tengan cuenta corriente
+        if otro_usuario.cuenta_corriente == True and self.cuenta_corriente == True:
+
+            # Comprobamos que el otro usuario tenga saldo suficiente
+            if cantidad <= otro_usuario.saldo:
+                otro_usuario.saldo = otro_usuario.saldo - cantidad
+                self.saldo = self.saldo + cantidad
+            else:
+                raise ValueError("No hay suficiente saldo para hacer la transferencia.")
+
+        else:
+            raise ValueError("Los usuarios deben tener cuenta corriente.")
+
+    # Añadimos dinero al saldo
+    def agregar_dinero(self, cantidad):
+        self.saldo = self.saldo + cantidad
+
+
+# Creamos los dos usuarios que indica el ejercicio
+alicia = UsuarioBanco("Alicia", 100, True)
+bob = UsuarioBanco("Bob", 50, True)
+
+# Añadimos 20 al saldo de Bob
+bob.agregar_dinero(20)
+
+# Bob empieza con 50 y hemos añadido 20, por lo que ahora tiene 70.
+# El ejercicio pide transferir 80, pero Bob no tiene saldo suficiente.
+# Usamos try/except para controlar este error.
+try:
+    alicia.transferir_dinero(bob, 80)
+
+except ValueError as error:
+    print("Error:", error)
+
+# Retiramos 50 del saldo de Alicia
+alicia.retirar_dinero(50)
+
+# Comprobamos los saldos finales
+print("Saldo de Alicia:", alicia.saldo)
+print("Saldo de Bob:", bob.saldo)
+
+
+
+# KATA 37
+# Crear varias funciones para procesar un texto:
+# contar palabras, reemplazar palabras y eliminar una palabra.
+
+# Cuenta cuántas veces aparece cada palabra
+def contar_palabras(texto):
+    palabras = separar_palabras(texto)
+    resultado = {}
+
+    for palabra in palabras:
+        if palabra in resultado:
+            resultado[palabra] = resultado[palabra] + 1
+        else:
+            resultado[palabra] = 1
+
+    return resultado
+
+
+# Reemplaza una palabra por otra
+def reemplazar_palabras(texto, palabra_original, palabra_nueva):
+    return texto.replace(palabra_original, palabra_nueva)
+
+
+# Elimina una palabra del texto
+def eliminar_palabra(texto, palabra):
+    return texto.replace(palabra, "")
+
+
+# Procesa el texto según la opción elegida
+def procesar_texto(texto, opcion, *args):
+
+    if opcion == "contar":
+        return contar_palabras(texto)
+
+    elif opcion == "reemplazar":
+        return reemplazar_palabras(texto, args[0], args[1])
+
+    elif opcion == "eliminar":
+        return eliminar_palabra(texto, args[0])
+
+    else:
+        return "Opción no válida"
+
+
+# Probamos las diferentes opciones
+texto = "hola mundo hola"
+
+print(procesar_texto(texto, "contar"))
+print(procesar_texto(texto, "reemplazar", "hola", "adios"))
+print(procesar_texto(texto, "eliminar", "mundo"))
+
+# KATA 38
+# Crear un programa que indique si es de día,
+# de tarde o de noche según la hora introducida.
+
+hora = int(input("Introduce la hora (0-23): "))
+
+# Comprobamos en qué parte del día está la hora
+if hora >= 6 and hora < 12:
+    print("Es de día")
+
+elif hora >= 12 and hora < 20:
+    print("Es de tarde")
+
+else:
+    print("Es de noche")
+
+ # KATA 39
+# Determinar la calificación en texto de un alumno
+# según su calificación numérica.
+
+nota = int(input("Introduce la calificación (0-100): "))
+
+# Comprobamos primero que la nota sea válida
+if nota < 0 or nota > 100:
+    print("La calificación debe estar entre 0 y 100")
+
+elif nota >= 90:
+    print("Excelente")
+
+elif nota >= 80:
+    print("Muy bien")
+
+elif nota >= 70:
+    print("Bien")
+
+else:
+    print("Insuficiente")
+
+
+
+# KATA 40
+# Crear una función que calcule el área de una figura.
+# La figura puede ser rectangulo, circulo o triangulo.
+# Los datos necesarios se reciben en una tupla.
+
+def calcular_area(figura, datos):
+
+    # Calculamos el área del rectángulo
+    if figura == "rectangulo":
+        base = datos[0]
+        altura = datos[1]
+        return base * altura
+
+    # Calculamos el área del círculo
+    elif figura == "circulo":
+        radio = datos[0]
+        return 3.14 * radio ** 2
+
+    # Calculamos el área del triángulo
+    elif figura == "triangulo":
+        base = datos[0]
+        altura = datos[1]
+        return base * altura / 2
+
+    else:
+        return "Figura no válida"
+
+
+# Probamos las tres figuras
+print(calcular_area("rectangulo", (5, 3)))
+print(calcular_area("circulo", (4,)))
+print(calcular_area("triangulo", (6, 4)))
+
+# KATA 41
+# Calcular el precio final de una compra.
+# Si el usuario tiene un cupón válido, se aplica el descuento.
+
+precio = float(input("Introduce el precio original: "))
+
+cupon = input("¿Tienes un cupón de descuento? (si/no): ")
+
+# Comprobamos si el usuario tiene un cupón
+if cupon == "si":
+
+    descuento = float(input("Introduce el valor del cupón: "))
+
+    # Solo aplicamos el descuento si es mayor que 0
+    if descuento > 0:
+        precio_final = precio - descuento
+    else:
+        precio_final = precio
+
+else:
+    precio_final = precio
+
+
+# Mostramos el precio final
+print("El precio final es:", precio_final)
+
+
+
